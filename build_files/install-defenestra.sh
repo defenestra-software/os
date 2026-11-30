@@ -102,8 +102,27 @@ dnf5 -y install \
 
 dnf5 -y install simple-scan
 
-# Add Razer device support disabled unless the user enables it from Arsenal
-dnf5 -y install --enable-repo=terra openrazer-daemon
+# Add Razer device support disabled by default
+# Use the upstream tarball at the base's module version
+dnf5 -y install \
+    python3-daemonize \
+    python3-dbus \
+    python3-gobject \
+    python3-pyudev \
+    python3-setproctitle \
+    xautomation
+
+OPENRAZER_VERSION="$(rpm -q --qf '%{VERSION}' kmod-openrazer)"
+OPENRAZER_SRC="$(mktemp -d)"
+curl -fsSL --retry 3 \
+    "https://github.com/openrazer/openrazer/releases/download/v${OPENRAZER_VERSION}/openrazer-${OPENRAZER_VERSION}.tar.xz" |
+    tar -xJ --strip-components=1 -C "$OPENRAZER_SRC"
+make -C "$OPENRAZER_SRC/daemon" install-resources install-systemd manpages PREFIX=/usr
+cp -r "$OPENRAZER_SRC/daemon/openrazer_daemon" \
+    "$(python3 -c 'import sysconfig; print(sysconfig.get_path("purelib", "rpm_prefix"))')/"
+# Not in the rpm database.
+echo "$OPENRAZER_VERSION" >/usr/share/openrazer/VERSION
+rm -rf "$OPENRAZER_SRC"
 
 # Add displaylink.service for DisplayLink so they work out of the box.
 dnf5 -y install --enable-repo=fedora-multimedia displaylink
