@@ -4,6 +4,8 @@
 
 defenestraOS is an immutable system based on Universal blue and Bazzite. Its goal is to be user friendly, secure by default (within reason), and stable. It provides compatibility and integrations where needed, so it fits into existing work environments and runs the software you depend on.
 
+> **defenestraOS is in beta.** It's ready to install and use, but expect rough edges. During the beta, install from the `beta` channel; see [Downloading](#downloading).
+
 ## Features
 
 - Security enhancements
@@ -106,7 +108,9 @@ sha256sum -c defenestraos-stable-live-amd64.iso-CHECKSUM
 
 ## Rebasing
 
-A machine already running Fedora Atomic or a Universal Blue image can switch to defenestraOS without reinstalling. Your home directory, Brew packages, and Flatpaks are kept.
+A machine already running a GNOME-based Fedora Atomic or Universal Blue image (Silverblue, Bluefin, `bazzite-gnome`, etc.) can switch to defenestraOS without reinstalling. Your home directory, Brew packages, and Flatpaks are kept.
+
+Rebasing from a KDE-based image, such as Fedora Kinoite, Aurora, or the default Bazzite image, is not supported.
 
 ```bash
 rpm-ostree rebase ostree-unverified-registry:ghcr.io/defenestra-software/defenestraos:stable
