@@ -31,6 +31,11 @@ dnf -y install \
 
 mkdir -p /var/lib/rpm-state
 
+# systemd 262 tmpfiles exits 73 when --root crosses a symlink; so replace the
+# symlink with a real directory for now.
+rm /mnt
+mkdir /mnt
+
 dnf install -qy --setopt=install_weak_deps=0 qrencode yad
 
 : ${INSTALL_IMAGE_PAYLOAD:?}
