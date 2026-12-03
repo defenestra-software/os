@@ -1,0 +1,95 @@
+#!/usr/bin/bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# defenestraOS Secure Boot enrollment reminder, shown at the end of installing.
+# usage: mok_reminder [locale]
+
+# The bold firmware labels stay in English: the MOK screen is not translated.
+case "${1:-}" in
+de*)
+    title="Secure Boot"
+    button="Verstanden"
+    msg="<span size=\"x-large\">Noch ein Schritt nach dem Neustart</span>
+
+Wenn der Computer neu startet, erscheint ein blauer Bildschirm mit der Aufschrift <b>Perform MOK management</b>.
+Dadurch kann Ihr Computer defenestraOS vertrauen, wenn Secure Boot aktiviert ist.
+
+    1. Verwenden Sie die Pfeiltasten und die Eingabetaste, um <b>Enroll MOK</b> auszuwählen, dann <b>Continue</b> und anschließend <b>Yes</b>.
+    2. Geben Sie das Passwort ein, das zu Ihrem Tastaturlayout passt, und drücken Sie dann die Eingabetaste:
+            Die meisten Tastaturen (QWERTY, QWERTZ):    <b>universalblue</b>
+            Französische oder belgische (AZERTY):    <b>universqlblue</b>
+        Möglicherweise wird das Passwort während der Eingabe nicht angezeigt; das ist normal.
+    3. Wählen Sie <b>Reboot</b>.
+
+Wenn Sie diesen Bildschirm überspringen, wird defenestraOS nicht starten, wenn Secure Boot aktiviert ist."
+    ;;
+fr*)
+    title="Secure Boot"
+    button="J'ai compris"
+    msg="<span size=\"x-large\">Encore une étape après le redémarrage</span>
+
+Lorsque l'ordinateur redémarre, un écran bleu intitulé <b>Perform MOK management</b> apparaît.
+Cela permet à votre ordinateur de faire confiance à defenestraOS lorsque la fonction Secure Boot est activée.
+
+    1. Utilisez les touches fléchées et la touche Entrée pour sélectionner <b>Enroll MOK</b>, puis <b>Continue</b>, puis <b>Yes</b>.
+    2. Saisissez le mot de passe correspondant à la disposition de votre clavier, puis appuyez sur Entrée :
+            La plupart des claviers (QWERTY, QWERTZ) :    <b>universalblue</b>
+            Claviers français ou belges (AZERTY) :    <b>universqlblue</b>
+        Il se peut que le mot de passe ne s'affiche pas lorsque vous le tapez ; c'est normal.
+    3. Sélectionnez <b>Reboot</b>.
+
+Si vous ignorez cet écran, defenestraOS ne démarrera pas lorsque la fonction Secure Boot sera activée."
+    ;;
+ja*)
+    title="Secure Boot"
+    button="了解しました"
+    msg="<span size=\"x-large\">再起動後に残る手順はあと1つです</span>
+
+コンピューターを再起動すると、青い <b>Perform MOK management</b> という画面が表示されます。
+これにより、Secure Boot が有効なときに、コンピューターが defenestraOS を信頼できるようになります。
+
+    1. 矢印キーと Enter キーを使って、<b>Enroll MOK</b> を選択し、次に <b>Continue</b>、そして <b>Yes</b> を選択してください。
+    2. ご使用のキーボードレイアウトに合ったパスワードを入力し、Enter キーを押してください:
+            ほとんどのキーボード (QWERTY, QWERTZ):    <b>universalblue</b>
+            フランスまたはベルギーのキーボード (AZERTY):    <b>universqlblue</b>
+        パスワードを入力している間、画面に表示されない場合がありますが、これは正常です。
+    3. <b>Reboot</b> を選択してください。
+
+この画面をスキップすると、Secure Boot が有効な場合、defenestraOS が起動しません。"
+    ;;
+pt*)
+    title="Secure Boot"
+    button="Entendi"
+    msg="<span size=\"x-large\">Mais um passo após reiniciar</span>
+
+Quando o computador reiniciar, uma tela azul com o título <b>Perform MOK management</b> será exibida.
+Isso permite que seu computador confie no defenestraOS quando o Secure Boot estiver ativado.
+
+    1. Use as teclas de seta e a tecla Enter para selecionar <b>Enroll MOK</b>, depois <b>Continue</b> e, em seguida, <b>Yes</b>.
+    2. Digite a senha correspondente ao layout do seu teclado e pressione Enter:
+            A maioria dos teclados (QWERTY, QWERTZ):    <b>universalblue</b>
+            Teclados franceses ou belgas (AZERTY):    <b>universqlblue</b>
+        A senha pode não aparecer enquanto você digita; isso é normal.
+    3. Selecione <b>Reboot</b>.
+
+Se você pular esta tela, o defenestraOS não será iniciado quando o Secure Boot estiver ativado."
+    ;;
+*)
+    title="Secure Boot"
+    button="I understand"
+    msg="<span size=\"x-large\">One more step after restarting</span>
+
+When the computer restarts, a blue <b>Perform MOK management</b> screen appears.
+This lets your computer trust defenestraOS when Secure Boot is on.
+
+    1. Use the arrow keys and Enter to choose <b>Enroll MOK</b>, then <b>Continue</b>, then <b>Yes</b>.
+    2. Type the password that matches your keyboard layout, then press Enter:
+            Most keyboards (QWERTY, QWERTZ):    <b>universalblue</b>
+            French or Belgian (AZERTY):              <b>universqlblue</b>
+        The password may not show while you type; that's normal.
+    3. Choose <b>Reboot</b>.
+
+If you skip this screen, defenestraOS will not start while Secure Boot is on."
+    ;;
+esac
+
+exec yad --on-top --center --title="$title" --text="$msg" --button="$button":0
