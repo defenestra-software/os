@@ -1,0 +1,14 @@
+#!/usr/bin/bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# defenestraOS install failure dialog; shows the log given on stdin.
+# usage: install_error [locale] < log
+
+case "${1:-}" in
+de*) msg="Während der Installation ist ein Fehler aufgetreten. Bitte melden Sie dieses Problem." ;;
+fr*) msg="Une erreur s'est produite pendant l'installation. Veuillez signaler ce problème." ;;
+ja*) msg="インストール中にエラーが発生しました。この問題について、開発者にご報告ください。" ;;
+pt*) msg="Ocorreu um erro durante a instalação. Por favor, relate este problema." ;;
+*) msg="An error occurred during installation. Please report this issue." ;;
+esac
+
+exec yad --timeout=0 --text-info --no-buttons --width=600 --height=400 --text="$msg"

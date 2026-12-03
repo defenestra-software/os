@@ -118,14 +118,13 @@ e2label "\$xboot_dev" "defenestra_xboot"
 %end
 
 %onerror
-run0 --user=liveuser yad \
-    --timeout=0 \
-    --text-info \
-    --no-buttons \
-    --width=600 \
-    --height=400 \
-    --text="An error occurred during installation. Please report this issue." \
-    < /tmp/anaconda.log
+# locale.conf might not exist yet when an installs fail.
+lang="\$(busctl --address="\$(cat /run/anaconda/bus.address)" get-property \
+    org.fedoraproject.Anaconda.Modules.Localization \
+    /org/fedoraproject/Anaconda/Modules/Localization \
+    org.fedoraproject.Anaconda.Modules.Localization Language |
+    sed -n 's/^s "\\([A-Za-z_]*\\).*/\\1/p')"
+run0 --user=liveuser /usr/bin/install_error "\$lang" < /tmp/anaconda.log
 %end
 
 ostreecontainer --url=$imageref:$imagetag --transport=containers-storage --no-signature-verification
