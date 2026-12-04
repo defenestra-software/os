@@ -172,7 +172,7 @@ if echo -e "\$ENROLLMENT_PASSWORD\n\$ENROLLMENT_PASSWORD" | mokutil --import "\$
     # The kernel has only ublue signatures, so skipping enrollment leaves
     # it unbootable while Secure Boot is enabled.
     # Language chosen in the installer.
-    lang="\$(sed -n 's/^LANG="\\{0,1\\}\\([A-Za-z_]*\\).*/\\1/p' /mnt/sysimage/etc/locale.conf || :)"
+    lang="\$(sed -n 's/^LANG="\\{0,1\\}\\([A-Za-z_]*\\).*/\\1/p' /mnt/sysroot/etc/locale.conf || :)"
     run0 --user=liveuser /usr/bin/mok_reminder "\$lang" || :
 fi
 %end
