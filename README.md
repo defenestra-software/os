@@ -4,7 +4,7 @@
 
 defenestraOS is an immutable system based on Universal blue and Bazzite. Its goal is to be user friendly, secure by default (within reason), and stable. It provides compatibility and integrations where needed, so it fits into existing work environments and runs the software you depend on.
 
-> **defenestraOS is in beta.** It's ready to install and use, but expect rough edges. During the beta, install from the `beta` channel; see [Downloading](#downloading).
+> **defenestraOS is in beta.** It's ready to install and use, but expect rough edges; see [Downloading](#downloading).
 
 ## Features
 
