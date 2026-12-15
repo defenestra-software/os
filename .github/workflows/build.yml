@@ -237,8 +237,9 @@ jobs:
           EOF
 
           sudo buildah --log-level=info info --format '{{ .store.GraphDriverName }} {{ .store.GraphOptions }} {{ .store.GraphStatus }}'
+          graph_options=$(sudo buildah info --format '{{ .store.GraphOptions }}')
           if sudo bash -c 'command -v fuse-overlayfs' >/dev/null \
-             || sudo buildah info --format '{{ .store.GraphOptions }}' | grep -q mount_program; then
+             || grep -q mount_program <<< "${graph_options}"; then
             echo "::error::a fuse-overlayfs mount program is still reachable; refusing to start an hour-long build" >&2
             exit 1
           fi
