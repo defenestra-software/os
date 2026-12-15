@@ -26,8 +26,52 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  version:
+    name: Resolve version
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - name: Generate version
+        id: version
+        env:
+          IMAGES: defenestraos defenestraos-nvidia defenestraos-nvidia-open defenestraos-deck
+        run: |
+          set -euo pipefail
+          echo "${{ secrets.GITHUB_TOKEN }}" | skopeo login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+          fedora=$(skopeo inspect --format '{{ index .Labels "org.opencontainers.image.version" }}' \
+            docker://ghcr.io/ublue-os/bazzite-gnome:stable | cut -d. -f1)
+          if ! [[ "${fedora}" =~ ^[0-9]+$ ]]; then
+            echo "::error::could not read the Fedora release from the base image (got '${fedora}')." >&2
+            exit 1
+          fi
+
+          # A tag taken by any image counts as taken for all of images.
+          existing=""
+          for image in ${IMAGES}; do
+            tags=$(skopeo list-tags "docker://${IMAGE_REGISTRY,,}/${image}" | jq -r '.Tags[]')
+            existing+="${tags}"$'\n'
+          done
+
+          # Same-day rebuilds get .1, .2, ...
+          base="${fedora}.$(date -u +%Y%m%d)"
+          version="${base}"
+          build=1
+          while grep -qxF "${version}" <<< "${existing}"; do
+            version="${base}.${build}"
+            build=$((build + 1))
+          done
+
+          echo "version for this run: ${version}"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+
   build_push:
     name: Build and push image
+    needs: version
     runs-on: ubuntu-24.04
 
     permissions:
@@ -142,6 +186,7 @@ jobs:
           tags: |
             type=raw,value=${{ env.BUILD_CHANNEL }}
             type=raw,value=${{ env.BUILD_CHANNEL }}.{{date 'YYYYMMDD'}}
+            type=raw,value=${{ needs.version.outputs.version }}
             type=sha,enable=${{ github.event_name == 'pull_request' }}
             type=ref,event=pr
           labels: |
@@ -150,7 +195,7 @@ jobs:
             org.opencontainers.image.description=${{ env.IMAGE_DESC }}
             org.opencontainers.image.title=${{ env.VERSION_PRETTY }}
             org.opencontainers.image.vendor=Defenestra, LLC
-            org.opencontainers.image.version=${{ env.BASE_VERSION }}
+            org.opencontainers.image.version=${{ needs.version.outputs.version }}
             org.opencontainers.image.revision=${{ github.sha }}
             io.artifacthub.package.deprecated=false
             io.artifacthub.package.keywords=${{ env.IMAGE_KEYWORDS }}
@@ -158,6 +203,7 @@ jobs:
             io.artifacthub.package.prerelease=false
             containers.bootc=1
             org.defenestra.base.digest=${{ env.BASE_DIGEST }}
+            org.defenestra.base.version=${{ env.BASE_VERSION }}
           sep-tags: " "
           sep-annotations: " "
 
